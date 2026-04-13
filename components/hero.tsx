@@ -54,7 +54,7 @@ export default function Hero({ onJumpToChat }: HeroProps) {
               <ArrowRight className="size-4" />
             </button>
             <div className="rounded-full border border-[#d6c7aa] bg-white/80 px-5 py-3 text-sm text-[#6a6254]">
-              Lightweight auth included for a signed-in research feel.
+              No login needed. Go straight into research mode.
             </div>
           </div>
         </div>
