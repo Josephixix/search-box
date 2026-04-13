@@ -45,17 +45,38 @@ type CrossrefItem = {
   URL?: string;
 };
 
-function buildFallbackAnswer(query: string, user?: SessionUser) {
-  const name = user?.name?.trim() || "Researcher";
+function buildFallbackAnswer(query: string) {
+  const normalizedQuery = query.trim();
+  const lowerQuery = normalizedQuery.toLowerCase();
+
+  if (lowerQuery.startsWith("what is ") || lowerQuery.startsWith("define ")) {
+    return [
+      `${normalizedQuery} refers to the core meaning, purpose, and practical use of the topic being asked about.`,
+      "",
+      "In simple terms, a definition should explain what the thing is, what it does, and why it matters. A strong answer usually includes the basic concept, the context where it is used, and any important characteristics that make it different from similar ideas.",
+      "",
+      "If you want, I can also turn this into a beginner-friendly explanation, a technical definition, or examples.",
+    ].join("\n");
+  }
+
+  if (lowerQuery.includes("how to cook")) {
+    return [
+      "Cooking means preparing food by combining ingredients and using heat or other techniques to make them safe, flavorful, and enjoyable to eat.",
+      "",
+      "At a basic level, cooking includes actions like chopping, seasoning, boiling, frying, roasting, baking, or steaming. The goal is not only to heat food, but also to improve taste, texture, and nutrition while making ingredients easier and safer to consume.",
+      "",
+      "For a beginner, learning how to cook usually starts with understanding a few essentials: how to use salt and seasoning, how to control heat, how long foods take to cook, and how to follow simple recipes. Once those basics are clear, cooking becomes the skill of turning raw ingredients into complete meals.",
+    ].join("\n");
+  }
 
   return [
-    `${name}, here is a focused starting point for researching "${query}".`,
+    `"${normalizedQuery}" can be understood by looking at its meaning, purpose, and the context in which it is used.`,
     "",
-    "Start by defining the audience, sector, and measurable outcome you want to understand. Strong research gets easier when the topic is narrowed into an exact question.",
+    "A useful definition explains the topic in direct language, describes its main function or role, and highlights the important features that shape how people understand it in practice.",
     "",
-    "Then compare three evidence layers: current practitioner commentary, product or market signals, and peer-reviewed literature. That mix helps you avoid relying on hype alone.",
+    "When a topic is broad, the clearest explanation usually combines a plain-language meaning with a little context, such as where it appears, why it matters, and how it connects to real examples.",
     "",
-    "Finally, test both positive claims and limitations such as trust, cost, regulation, adoption friction, or bias. The sources below are meant to push this from a general AI answer into better validated research.",
+    "If you want, I can next break this down into examples, step-by-step basics, or a more advanced explanation.",
   ].join("\n");
 }
 
@@ -250,7 +271,7 @@ export async function createResearchResponse(
   ]);
 
   return {
-    answer: aiResponse?.answer ?? buildFallbackAnswer(query, user),
+    answer: aiResponse?.answer ?? buildFallbackAnswer(query),
     followUps: aiResponse?.followUps ?? [
       `${query} case studies`,
       `${query} risks and limitations`,
