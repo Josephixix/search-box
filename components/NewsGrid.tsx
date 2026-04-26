@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import NewsCard from './NewsCard';
 import { Article } from '@/lib/types';
+import { Suspense } from 'react';
+import SearchBar from './SearchBar';
 
 interface Props {
   articles: Article[];
@@ -27,6 +29,11 @@ export default function NewsGrid({ articles, hasMore, page, category, search }: 
 
   return (
     <div>
+           <div className="flex justify-end mb-4">
+            <Suspense>
+                    <SearchBar />
+                  </Suspense>
+            </div> 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((article) => (
           <NewsCard key={article.id} article={article} />

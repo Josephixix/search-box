@@ -1,6 +1,8 @@
 'use client';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { CATEGORIES } from '@/lib/feeds';
+import { Suspense } from 'react';
+import SearchBar from './SearchBar';
 
 export default function Tabs() {
   const router     = useRouter();
@@ -14,8 +16,11 @@ export default function Tabs() {
     router.push(`/?${current.toString()}`);
   }
 
-  return (
+    return (
+                
     <div className="flex gap-2 flex-wrap">
+
+
       {CATEGORIES.map(cat => (
         <button
           key={cat.key}

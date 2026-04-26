@@ -10,7 +10,7 @@ const dmSans = DM_Sans({
 
 
 export const metadata: Metadata = {
-  title: 'NaijaNews - Live Nigerian & World News',
+  title: 'News ng - Live Nigerian & World News',
   description: 'Real-time news from Punch, Vanguard, BBC, Al Jazeera and more',
 };
 

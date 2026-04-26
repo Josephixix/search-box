@@ -9,7 +9,7 @@ export default function Header() {
         <div className="flex shrink-0 items-center gap-2">
           <span className="inline-block h-3 w-3 rounded-full bg-orange-500" />
           <span className="text-lg font-semibold tracking-tight text-gray-900 dark:text-white">
-            NaijaNews
+            News ng
           </span>
           <span className="hidden text-xs text-gray-400 sm:inline">Live feeds</span>
         </div>
@@ -19,9 +19,7 @@ export default function Header() {
             <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-green-500" />
             Live
           </div>
-          <Suspense>
-            <SearchBar />
-          </Suspense>
+      
           <ThemeToggle />
         </div>
       </div>
